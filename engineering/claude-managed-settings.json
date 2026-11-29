@@ -15,7 +15,7 @@
     "disableBypassPermissionsMode": "disable"
   },
   "extraKnownMarketplaces": {
-    "healthalyst": {
+    "ai-native-plugins": {
       "source": {
         "source": "github",
         "repo": "Healthalyst-Africa/claude-plugins"
@@ -23,7 +23,7 @@
     }
   },
   "enabledPlugins": {
-    "healthalyst-sdlc@healthalyst": true,
+    "ai-native-sdlc@ai-native-plugins": true,
     "security-guidance@claude-plugins-official": true
   },
   "strictKnownMarketplaces": [

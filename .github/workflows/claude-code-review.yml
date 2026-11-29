@@ -123,7 +123,7 @@ jobs:
               "",
               "Do one of these, then the check runs again on its own:",
               "",
-              '1. Review the diff against `REVIEW.md` (bug, security and policy passes), or run `/healthalyst-sdlc:verify-change` and the `security-reviewer` agent locally. Then add this to the description, tick the box and write what you found, even "No Important findings":',
+              '1. Review the diff against `REVIEW.md` (bug, security and policy passes), or run `/ai-native-sdlc:verify-change` and the `security-reviewer` agent locally. Then add this to the description, tick the box and write what you found, even "No Important findings":',
               "",
               "   ```markdown",
               "   ## Manual review",

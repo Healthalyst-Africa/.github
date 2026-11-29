@@ -73,7 +73,7 @@ never use bypass-permissions mode.
 
    ```sh
    claude plugin marketplace add Healthalyst-Africa/claude-plugins
-   claude plugin install healthalyst-sdlc@healthalyst --scope project
+   claude plugin install ai-native-sdlc@ai-native-plugins --scope project
    ```
 
 3. Keep automatic updates on. Do not override the repository's
