@@ -38,14 +38,14 @@ another person is available.
 
 ## The stages
 
-| Stage      | Starts from                                              | Produces                                                                      | Claude's job                                                                              | Accepted by                                                                          |
-| ---------- | -------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| 1 Plan     | An idea, a **Change request** issue, or an incident      | `docs/changes/<issue>-<name>/intent.md`                                       | `/healthalyst-sdlc:write-intent` interviews the originator and drafts it                  | Product owner                                                                        |
-| 2 Design   | An accepted `intent.md`                                  | `spec.md`, with concerns listed                                               | `/healthalyst-sdlc:write-spec` applies the repository's rules and flags conflicts         | Lead developer, plus the area owner for authentication, permissions or personal data |
-| 3 Build    | An accepted `spec.md`                                    | `plan.md`, then the code                                                      | `/healthalyst-sdlc:write-plan` in plan mode, then implementation                          | The developer accepts the plan                                                       |
-| 4 Test     | Implemented code                                         | Check results, screenshots, reviewer verdicts                                 | `/healthalyst-sdlc:verify-change`, the `verifier` and `security-reviewer` agents          | Evidence in the pull request                                                         |
-| 5 Deploy   | A verified branch                                        | A pull request into `dev`, then a release pull request from `dev` into `main` | `/healthalyst-sdlc:open-pull-request`, Claude review, `/healthalyst-sdlc:prepare-release` | A code owner approves each pull request; the release manager merges to `main`        |
-| 6 Maintain | Production signals: CI health, incidents, scans, reports | An incident review and a new intent when a fix needs design                   | Read-only diagnosis, `/healthalyst-sdlc:review-incident`                                  | The developer on duty triages                                                        |
+| Stage      | Starts from                                              | Produces                                                                      | Claude's job                                                                          | Accepted by                                                                          |
+| ---------- | -------------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| 1 Plan     | An idea, a **Change request** issue, or an incident      | `docs/changes/<issue>-<name>/intent.md`                                       | `/ai-native-sdlc:write-intent` interviews the originator and drafts it                | Product owner                                                                        |
+| 2 Design   | An accepted `intent.md`                                  | `spec.md`, with concerns listed                                               | `/ai-native-sdlc:write-spec` applies the repository's rules and flags conflicts       | Lead developer, plus the area owner for authentication, permissions or personal data |
+| 3 Build    | An accepted `spec.md`                                    | `plan.md`, then the code                                                      | `/ai-native-sdlc:write-plan` in plan mode, then implementation                        | The developer accepts the plan                                                       |
+| 4 Test     | Implemented code                                         | Check results, screenshots, reviewer verdicts                                 | `/ai-native-sdlc:verify-change`, the `verifier` and `security-reviewer` agents        | Evidence in the pull request                                                         |
+| 5 Deploy   | A verified branch                                        | A pull request into `dev`, then a release pull request from `dev` into `main` | `/ai-native-sdlc:open-pull-request`, Claude review, `/ai-native-sdlc:prepare-release` | A code owner approves each pull request; the release manager merges to `main`        |
+| 6 Maintain | Production signals: CI health, incidents, scans, reports | An incident review and a new intent when a fix needs design                   | Read-only diagnosis, `/ai-native-sdlc:review-incident`                                | The developer on duty triages                                                        |
 
 Small fixes (a typo, a one-file bug fix, a dependency update) start at
 stage 3 with no change record; the pull request explains them.
@@ -108,8 +108,8 @@ stage 3 with no change record; the pull request explains them.
   manual review gate. It fails until the author ticks the **Manual review**
   box in the pull request and writes the findings, or until someone other
   than the author approves the latest commit. Review against `REVIEW.md`, or
-  run `/healthalyst-sdlc:verify-change` and the `security-reviewer` agent.
-- Before merging `dev` into `main`, run `/healthalyst-sdlc:prepare-release`.
+  run `/ai-native-sdlc:verify-change` and the `security-reviewer` agent.
+- Before merging `dev` into `main`, run `/ai-native-sdlc:prepare-release`.
   Each push to `main` creates a release record, which is the deployment
   history.
 - Agents never merge, never deploy to production without the release
@@ -171,9 +171,9 @@ first five.
 
 Start with what needs nothing else, then add the rest:
 
-1. `CLAUDE.md`, the plugin's guardrail hooks, and `/healthalyst-sdlc:verify-change`
+1. `CLAUDE.md`, the plugin's guardrail hooks, and `/ai-native-sdlc:verify-change`
    on every change.
-2. `/healthalyst-sdlc:write-plan` in plan mode for anything bigger than a
+2. `/ai-native-sdlc:write-plan` in plan mode for anything bigger than a
    small fix.
 3. Rulesets, CodeQL, dependency review and secret scanning (see the
    [repository standard](repository-standard.md)).

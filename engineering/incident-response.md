@@ -26,7 +26,7 @@ exposed. Act first, then review without blame.
    when to expect the next update.
 5. **Resolve it** and close the issue with what fixed it.
 6. **Review it** within five working days with
-   `/healthalyst-sdlc:review-incident`. The review goes in the repository's
+   `/ai-native-sdlc:review-incident`. The review goes in the repository's
    `docs/incidents/` and ends with what will catch it next time.
 
 Claude can help diagnose, read-only: reading logs, failed runs and past
