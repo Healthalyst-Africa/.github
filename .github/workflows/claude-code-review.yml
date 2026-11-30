@@ -162,3 +162,43 @@ jobs:
           claude_args: >-
             --allowedTools "mcp__github_inline_comment__create_inline_comment"
             --append-system-prompt "Read REVIEW.md at the repository root if it exists and apply its passes, severity levels, nit limit and skip rules. Tag each finding with its pass. Never approve or request changes; comment only. Never quote secrets, personal data or patient data."
+
+  # An approval re-runs this workflow under the pull_request_review event,
+  # but the earlier pull_request run of the same check (which failed before
+  # anyone had reviewed) can still be the result the ruleset enforces. Once
+  # the gate passes on an approval, re-run that earlier failed run so it
+  # passes too. Its own job keeps actions: write away from the review job.
+  # Callers must grant actions: write for this; without it, the step only
+  # leaves a notice and the earlier run can be re-run by hand.
+  clear-earlier-failure:
+    name: Re-run the gate after approval
+    needs: review
+    if: github.event_name == 'pull_request_review'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Re-run the earlier failed gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          HEAD_COMMIT: ${{ github.event.pull_request.head.sha }}
+          WORKFLOW_NAME: ${{ github.workflow }}
+        run: |
+          earlier="$(gh api "repos/${REPOSITORY}/actions/runs?head_sha=${HEAD_COMMIT}&event=pull_request&per_page=100" \
+            --jq "[.workflow_runs[] | select(.name == env.WORKFLOW_NAME)] | sort_by(.created_at) | last | select(. != null) | \"\(.id) \(.status) \(.conclusion)\"")"
+          if [ -z "$earlier" ]; then
+            echo "No earlier gate run for this commit."
+            exit 0
+          fi
+          read -r run_id run_status run_conclusion <<< "$earlier"
+          if [ "$run_status" != "completed" ] || [ "$run_conclusion" != "failure" ]; then
+            echo "Earlier gate run ${run_id} is ${run_status} ${run_conclusion}; nothing to re-run."
+            exit 0
+          fi
+          if gh api --method POST "repos/${REPOSITORY}/actions/runs/${run_id}/rerun-failed-jobs" >/dev/null; then
+            echo "Re-ran earlier gate run ${run_id}, which failed before the approval."
+          else
+            echo "::notice::Could not re-run gate run ${run_id}. Grant actions: write to this workflow's caller, or re-run the failed Claude review check by hand."
+          fi
