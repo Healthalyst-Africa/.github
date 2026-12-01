@@ -14,6 +14,8 @@ This repository holds what every HealthAlyst Africa repository shares:
   - `claude-code-review.yml` reviews pull requests against each repository's
     `REVIEW.md`.
   - `claude-mention.yml` answers `@claude` requests.
+  - `close-linked-issues.yml` closes the issues a pull request names with
+    `Closes #123` when it merges into `dev`.
 
 The shared Claude Code skills, agents and guardrail hooks live in
 [Healthalyst-Africa/claude-plugins](https://github.com/Healthalyst-Africa/claude-plugins).
@@ -60,6 +62,37 @@ on:
 
 Pass `require_manual_review: false` under `with:` to keep the old behaviour,
 which skips with a notice.
+
+### Closing issues when a pull request merges into dev
+
+GitHub only acts on closing keywords (`Closes #123`, `Fixes #123`,
+`Resolves #123`) when a pull request merges into the default branch. Our
+pull requests merge into `dev` and only releases reach `main`, so without
+this workflow the issues stay open. Each repository whose default branch is
+not `dev` adds this caller:
+
+```yaml
+name: Close linked issues
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [dev]
+
+permissions:
+  contents: read
+
+jobs:
+  close:
+    if: github.event.pull_request.merged == true
+    permissions:
+      issues: write
+    uses: Healthalyst-Africa/.github/.github/workflows/close-linked-issues.yml@<commit-sha> # <version>
+```
+
+Each closed issue gets a comment naming the pull request. Only open issues in
+the same repository are closed, and keywords inside HTML comments (such as the
+pull request template's example) are ignored.
 
 ## Changing this repository
 
