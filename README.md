@@ -86,11 +86,14 @@ jobs:
   close:
     if: github.event.pull_request.merged == true
     permissions:
+      contents: read
       issues: write
     uses: Healthalyst-Africa/.github/.github/workflows/close-linked-issues.yml@<commit-sha> # <version>
 ```
 
-Each closed issue gets a comment naming the pull request. Only open issues in
+The job must grant `contents: read` as well as `issues: write`. A called
+workflow cannot ask for more than its caller grants, and without it the run
+fails to start. Each closed issue gets a comment naming the pull request. Only open issues in
 the same repository are closed, and keywords inside HTML comments (such as the
 pull request template's example) are ignored.
 
